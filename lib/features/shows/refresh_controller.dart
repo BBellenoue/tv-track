@@ -60,7 +60,7 @@ List<Show> selectRefreshBatch(
 /// takes the age condition out of the way.
 @riverpod
 class MetadataRefresh extends _$MetadataRefresh {
-  static const batchSize = 8;
+  static const batchSize = 24;
   static const repairSlots = 3;
   static const staleAfter = Duration(hours: 24);
 
@@ -72,24 +72,24 @@ class MetadataRefresh extends _$MetadataRefresh {
   Future<void> run({bool force = false}) async {
     if (_running) return;
     final repo = ref.read(trackingRepositoryProvider);
-    final shows = ref.read(showsProvider).value;
-    if (repo == null || shows == null) return;
-
     final tvdb = ref.read(tvdbApiProvider);
-    if (tvdb == null) return; // no key: enrichment is disabled
+    if (repo == null || tvdb == null) return; // no key: enrichment is disabled
 
-    final batch = selectRefreshBatch(
-      shows,
-      wantEnglish: ref.read(localeControllerProvider) == AppLocale.english,
-      now: DateTime.now(),
-      force: force,
-    );
-    if (batch.isEmpty) return;
-
-    _running = true;
-    state = true;
+    final wantEnglish = ref.read(localeControllerProvider) == AppLocale.english;
     final tmdb = ref.read(tmdbApiProvider);
+    _running = true;
     try {
+      // showsProvider has not emitted yet when the app opens, so its value
+      // cannot be read here: wait for the library itself.
+      final batch = selectRefreshBatch(
+        await repo.watchShows().first,
+        wantEnglish: wantEnglish,
+        now: DateTime.now(),
+        force: force,
+      );
+      if (batch.isEmpty) return;
+
+      state = true;
       for (final show in batch) {
         try {
           final merged = await enrichShowFromTvdb(show, tvdb, tmdb: tmdb);
