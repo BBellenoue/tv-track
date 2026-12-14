@@ -56,7 +56,7 @@ final class MetadataRefreshProvider
   }
 }
 
-String _$metadataRefreshHash() => r'200f5f528fcc633ede2eb5551f5f9a48ac21a8e8';
+String _$metadataRefreshHash() => r'de4101de16a33102785f5f4ed5d96a7e02bc2c09';
 
 /// Incremental metadata refresh, one batch at a time.
 ///

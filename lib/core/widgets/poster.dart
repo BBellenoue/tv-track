@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Fixed-size 2:3 poster. The box is reserved whatever happens, so nothing
 /// jumps while the image loads; without one, it falls back to a gradient and
