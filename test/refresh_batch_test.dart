@@ -51,7 +51,12 @@ void main() {
           _complete(i, refreshedAgo: const Duration(days: 2)),
       ];
 
-      final batch = selectRefreshBatch(shows, wantEnglish: true, now: _now);
+      final batch = selectRefreshBatch(
+        shows,
+        wantEnglish: true,
+        now: _now,
+        size: 8,
+      );
 
       expect(batch.length, 8);
       expect(batch.where((s) => s.needsRepair(wantEnglish: true)).length, 3);
