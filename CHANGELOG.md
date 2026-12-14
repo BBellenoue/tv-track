@@ -6,6 +6,13 @@ Notable changes to TV Track. The format follows
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-14
+
+### Changed
+
+- Built with Flutter 3.50 and the current versions of every dependency,
+  Firebase included. Nothing changes on screen.
+
 ## [1.0.4] - 2026-12-14
 
 ### Fixed
@@ -88,7 +95,8 @@ First public release.
   a server-side proxy that holds the credentials and serves signed-in callers
   only.
 
-[Unreleased]: https://github.com/BBellenoue/tv-track/compare/v1.0.4...HEAD
+[Unreleased]: https://github.com/BBellenoue/tv-track/compare/v1.0.5...HEAD
+[1.0.5]: https://github.com/BBellenoue/tv-track/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/BBellenoue/tv-track/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/BBellenoue/tv-track/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/BBellenoue/tv-track/compare/v1.0.1...v1.0.2
