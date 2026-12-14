@@ -6,6 +6,19 @@ Notable changes to TV Track. The format follows
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-14
+
+### Fixed
+
+- The metadata refresh meant to run when the app opens never started, so new
+  seasons and air dates only arrived on a pull to refresh and the upcoming tab
+  emptied over time. It runs on every launch now.
+
+### Changed
+
+- Each refresh covers 24 shows instead of 8, so a library of running shows is
+  revisited within days instead of weeks.
+
 ## [1.0.3] - 2026-09-01
 
 ### Fixed
@@ -75,7 +88,8 @@ First public release.
   a server-side proxy that holds the credentials and serves signed-in callers
   only.
 
-[Unreleased]: https://github.com/BBellenoue/tv-track/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/BBellenoue/tv-track/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/BBellenoue/tv-track/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/BBellenoue/tv-track/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/BBellenoue/tv-track/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/BBellenoue/tv-track/compare/v1.0.0...v1.0.1
